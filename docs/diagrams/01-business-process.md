@@ -12,7 +12,7 @@ flowchart LR
   PUSH -. "no auto deploy: Git link names old repo [ต้องยืนยัน]" .-> VERCEL["Vercel project"]
   OWNER["owner runs Vercel CLI deploy, separate from CI"] --> VERCEL
   VERCEL --> SITE["live site"]
-  SITE --> PAGE["app/page.tsx client page"]
+  SITE -. "live lags main until Git relink, 9077a0c on 2026-10-23 [ต้องยืนยัน]" .-> PAGE["app/page.tsx client page, as in main"]
   PAGE --> LOAD{"localStorage challenges-v2 readable and valid?"}
   LOAD -->|"nothing saved, bad JSON, not a list"| SEED["2 sample challenges"]
   LOAD -->|yes| LIST["saved list via parseChallenges, malformed records dropped"]
@@ -20,13 +20,13 @@ flowchart LR
   LIST --> VIEW
   VIEW --> ADD{"title filled?"}
   ADD -->|no| NOOP["createChallenge returns null, nothing written"]
-  ADD -->|yes| WRITE["challengeStore.set: new challenge saved"]
+  ADD -->|yes| WRITE["challengeStore.set: update list"]
   VIEW --> ST["change a challenge state: setStatus"]
   ST --> WRITE
   VIEW --> RM["Remove, toast with Undo: restoreChallenge"]
   RM --> WRITE
-  WRITE --> TABS["storage event refreshes other tabs"]
-  WRITE -->|"storage blocked or full"| MEM["kept in memory for this visit only"]
+  WRITE -->|"localStorage write ok"| TABS["storage event refreshes other tabs"]
+  WRITE -->|"storage blocked or full"| MEM["kept in memory for this tab only, no storage event"]
   PAGE -. "error, only if NEXT_PUBLIC_SENTRY_DSN set" .-> SENTRY["Sentry, errors only: beforeSend drops request, user, breadcrumbs, extra, stack vars and URL queries"]
   MCPCALL["MCP client POST /api/mcp"] --> MCP{"method"}
   MCP -->|"initialize, tools/list"| EMPTY["answers, tool list is empty"]
