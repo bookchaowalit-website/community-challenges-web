@@ -10,7 +10,7 @@ Last reviewed: 2026-11-28 · commit `8d220f6`
 flowchart LR
   PUSH["push to main"] --> CI["CI: shared Node workflow + security scan"]
   PUSH -->|"Vercel Git link deploys main, verified 2026-11-28"| VERCEL["Vercel project"]
-  VERCEL -->|"production = main HEAD 1f96cbf, latest deploy via Vercel Git, verified 2026-11-28"| SITE["live site"]
+  VERCEL -->|"production = main HEAD 1f96cbf, latest deploy a Vercel CLI redeploy of main, verified 2026-11-28"| SITE["live site"]
   SITE --> PAGE["app/page.tsx client page, as in main"]
   PAGE --> LOAD{"localStorage challenges-v2 readable and valid?"}
   LOAD -->|"nothing saved, bad JSON, not a list"| SEED["2 sample challenges"]

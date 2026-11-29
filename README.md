@@ -4,7 +4,7 @@ A local queue of coding challenges: add a challenge with notes and a state (Draf
 filter by state, change its state or remove it. The list is saved in this browser's localStorage only and starts
 with two sample records.
 
-Live: https://challenges.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://challenges.bookchaowalit.com (Vercel project Git-linked to `main`, a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 
